@@ -1,0 +1,115 @@
+/*
+  Description: Styles the questions form and maintains responsiveness.
+  Author: James Roberts
+  Date: 12/02/2026
+*/
+
+/* Keep the form within the page and leave space below it. */
+.questions-page {
+  max-width: 900px;
+  padding: 0 20px 30px;
+}
+
+/* Place related fields beside each other when there is enough room. */
+.question-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.question-wide {
+  grid-column: 1 / -1;
+}
+
+/* Place labels above their fields and keep inputs within their columns. */
+.question-field label {
+  display: block;
+  font-weight: 600;
+}
+
+.question-field input,
+.question-field textarea {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #8c827d;
+  border-radius: 2px;
+  background: #fff;
+  color: #625a56;
+  font: inherit;
+}
+
+.question-field textarea {
+  resize: vertical;
+}
+
+/* Outline the selected field so it is easy to find with the keyboard. */
+.question-field input:focus,
+.question-field textarea:focus,
+#submit-question:focus {
+  outline: 2px solid #625a56;
+  outline-offset: 2px;
+}
+
+/* Show invalid fields in red and valid fields in green beside their messages. */
+.question-field.is-invalid input,
+.question-field.is-invalid textarea {
+  border: 2px solid #a12418;
+}
+
+.question-field.is-valid input,
+.question-field.is-valid textarea {
+  border: 2px solid #28713a;
+}
+
+.question-feedback {
+  min-height: 1.4em;
+  margin: 5px 0 0;
+  color: #a12418;
+  overflow-wrap: anywhere;
+}
+
+.question-field.is-valid .question-feedback {
+  color: #28713a;
+}
+
+/* Match the existing orange buttons and show when Submit is unavailable. */
+#submit-question {
+  border: 0;
+  padding: 8px 24px;
+  font: inherit;
+}
+
+#submit-question:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Let the navigation grow when its four links wrap on smaller screens. */
+@media (max-width: 767px) {
+  body {
+    padding-top: 0;
+  }
+
+  #nav {
+    position: static;
+    height: auto;
+    padding-bottom: 10px;
+  }
+
+  #title {
+    font-size: clamp(22px, 7vw, 36px);
+  }
+
+  #nav .button {
+    margin: 2px 0;
+    padding: 8px 12px;
+  }
+}
+
+/* Stack form fields when two columns would leave too little typing space. */
+@media (max-width: 600px) {
+  .question-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
